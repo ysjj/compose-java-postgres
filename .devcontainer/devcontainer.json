@@ -1,0 +1,18 @@
+{
+    "name": "temurin 25 + maven 3.9 with postgresql 18",
+    "dockerComposeFile": "../compose.yml",
+    "remoteUser": "ubuntu",
+    "service": "app",
+    "workspaceFolder": "/workspace",
+    "mounts": [
+        "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+    ],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "vscjava.vscode-java-pack",
+                "vmware.vscode-boot-dev-pack"
+            ]
+        }
+    }
+}
