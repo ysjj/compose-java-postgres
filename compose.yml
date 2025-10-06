@@ -1,0 +1,21 @@
+services:
+  app:
+    build: ./app
+    image: localhost/maven-temurin-25-app:latest
+    hostname: app
+    ports:
+      - 8080:8080
+    volumes:
+      - ~/.m2:/home/ubuntu/.m2
+  db:
+    build: ./db
+    image: localhost/maven-temurin-25-db:latest
+    hostname: db
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./db/initdb.d:/docker-entrypoint-initdb.d
+
+volumes:
+  postgres:
