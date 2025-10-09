@@ -1,7 +1,7 @@
 services:
   app:
     build: ./app
-    image: localhost/maven-temurin-25-app:latest
+    image: localhost/compose-java-postgres-app:latest
     hostname: app
     ports:
       - 8080:8080
@@ -9,7 +9,7 @@ services:
       - ~/.m2:/home/ubuntu/.m2
   db:
     build: ./db
-    image: localhost/maven-temurin-25-db:latest
+    image: localhost/compose-java-postgres-db:latest
     hostname: db
     environment:
       POSTGRES_PASSWORD: postgres

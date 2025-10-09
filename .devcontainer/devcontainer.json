@@ -1,5 +1,5 @@
 {
-    "name": "temurin 25 + maven 3.9 with postgresql 18",
+    "name": "java and postgresql",
     "dockerComposeFile": "../compose.yml",
     "remoteUser": "ubuntu",
     "service": "app",
