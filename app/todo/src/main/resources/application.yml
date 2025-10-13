@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: todo
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://db/todo_db
+    username: todo_user
+    password: todo-PASS
+  devtools:
+    restart:
+      exclude: "static/**,public/**"
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.example.todo.mapper.TasksMapper">
+    <select id="findAll" resultType="jp.example.todo.entity.Task">
+        SELECT * FROM tasks WHERE deleted_at IS NULL
+    </select>
+
+    <select id="findById" resultType="jp.example.todo.entity.Task">
+        SELECT * FROM tasks WHERE id = #{id} AND deleted_at IS NULL
+    </select>
+
+    <insert id="create">
+        INSERT INTO tasks
+            (  title ,   description ,   deadline , status)
+        VALUES 
+            (#{title}, #{description}, #{deadline}, 1     )
+    </insert>
+
+    <update id="update" parameterType="jp.example.todo.entity.Task">
+        UPDATE tasks
+        SET title = #{title}, description = #{description}, deadline = #{deadline}, status = #{status}
+        WHERE id = #{id} AND updated_at = #{updatedAt} AND deleted_at IS NULL
+    </update>
+
+    <delete id="destroy">
+        UPDATE tasks
+        SET deleted_at = CURRENT_TIMESTAMP
+        WHERE id = #{id} AND deleted_at IS NULL
+    </delete>
+</mapper>
