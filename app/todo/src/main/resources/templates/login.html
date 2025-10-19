@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>ログイン</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha256-2FMn2Zx6PuH5tdBQDRNwrOo60ts5wWPC9R8jK67b3t4=" crossorigin="anonymous">
+    </head>
+    <body>
+        <nav class="navbar bg-body-tertiary">
+            <div class="container-fluid">
+                <span class="navbar-brand mb-0 h1">ToDo</span>
+            </div>
+        </nav>
+
+        <div class="container">
+            <h1>ログイン</h1>
+
+            <div th:if="${param.error}" class="text-danger">
+                ユーザ名またはパスワードが不正です。
+            </div>
+            <div th:if="${param.logout}" class="text-success">
+                ログアウトしました。
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="form-group mb-3">
+                    <label for="username">ユーザ名</label>
+                    <input type="text" class="form-control" name="username" id="username">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="password">パスワード</label>
+                    <input type="password" class="form-control" name="password" id="password">
+                </div>
+
+                <button type="submit" class="btn btn-primary">サインイン</button>
+            </form>
+        </div>
+
+        <footer class="py-3 my-4">
+            <p class="text-center text-body-secondary">&copy; 2025 Example JP</p>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha256-ew8UiV1pJH/YjpOEBInP1HxVvT/SfrCmwSoUzF9JIgc=" crossorigin="anonymous"></script>
+    </body>
+</html>
