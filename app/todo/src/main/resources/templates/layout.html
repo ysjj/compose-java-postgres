@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:fragment="render (title, content)">
+<html lang="en" xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" th:lang="${#locale.language}" th:fragment="render (title, content)">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,12 @@
         <nav class="navbar bg-body-tertiary">
             <div class="container-fluid">
                 <a href="#" class="navbar-brand mb-0 h1" th:href="@{/}">ToDo</a>
+                <div class="d-flex" sec:authorize="isAuthenticated()">
+                    <span class="navbar-text me-2" sec:authentication="name">ユーザ名</span>
+                    <form th:action="@{/logout}" method="post">
+                        <input type="submit" class="btn btn-outline-secondary" value="サインアウト">
+                    </form>
+                </div>
             </div>
         </nav>
 
