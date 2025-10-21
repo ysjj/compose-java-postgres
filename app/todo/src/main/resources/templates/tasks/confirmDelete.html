@@ -16,7 +16,7 @@
         <div class="container" id="content">
             <h1>削除確認</h1>
 
-            <form th:action="${resourcePath}" class="mb-3" method="post" th:object="${task}">
+            <form action="complete.html" class="mb-3" th:action="${resourcePath}" th:method="'post'" th:object="${task}">
                 <input type="hidden" name="_method" value="delete">
 
                 <div class="px-4 pt-3 my-3" th:object="${task}">
@@ -39,7 +39,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary me-2">送信</button>
-                <a th:href="@{/tasks}" class="btn btn-outline-secondary">戻る</a>
+                <a href="index.html" class="btn btn-outline-secondary" th:href="@{/tasks}">戻る</a>
             </form>
         </div>
 

@@ -18,7 +18,7 @@
                 <h1 class="display-4 fw-bold text-body-emphasis mb-3">タスク一覧</h1>
                 <div class="col-lg-6 mx-auto">
                     <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
-                        <a th:href="@{/tasks/new}" class="btn btn-primary btn-lg px-4 me-sm-3">作成</a>
+                        <a href="edit.html" th:href="@{/tasks/new}" class="btn btn-primary btn-lg px-4 me-sm-3">作成</a>
                     </div>
                 </div>
             </div>
@@ -43,8 +43,8 @@
                             <td th:text="*{description}">説明</td>
                             <td th:text="${#temporals.format(task.deadline, 'yyyy-MM-dd HH:mm')}">2025-09-29 22:30</td>
                             <td th:text="#{|task.status.*{status}|}">未着手</td>
-                            <td><a th:href="@{/tasks/{id}/edit(id=*{id})}" class="btn btn-primary">編集</a></td>
-                            <td><a th:href="@{/tasks/{id}/confirmDelete(id=*{id})}" class="btn btn-primary">削除</a></td>
+                            <td><a href="edit.html" th:href="@{/tasks/{id}/edit(id=*{id})}" class="btn btn-primary">編集</a></td>
+                            <td><a href="confirmDelete.html" th:href="@{/tasks/{id}/confirmDelete(id=*{id})}" class="btn btn-primary">削除</a></td>
                         </tr>
                     </tbody>
                 </table>

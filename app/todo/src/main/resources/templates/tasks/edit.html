@@ -16,24 +16,24 @@
         <div class="container" id="content">
             <h1>入力</h1>
 
-            <form action="confirm" class="px-4 pt-3 my-3" th:object="${task}">
+            <form action="confirm.html" class="px-4 pt-3 my-3" th:action="'confirm'" th:object="${task}">
                 <input type="hidden" th:field="*{id}">
                 <input type="hidden" th:field="*{updatedAt}">
 
                 <div class="form-group mb-3">
                     <label for="title">タイトル</label>
                     <input type="text" class="form-control" th:errorclass="is-invalid" th:field="*{title}">
-                    <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="text-danger"></div>
+                    <div class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
                 </div>
                 <div class="form-group mb-3">
                     <label for="description">説明</label>
                     <input type="text" class="form-control" th:errorclass="is-invalid" th:field="*{description}">
-                    <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="text-danger"></div>
+                    <div class="text-danger" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
                 </div>
                 <div class="form-group mb-3">
                     <label for="deadline">締切</label>
                     <input type="datetime-local" class="form-control" th:errorclass="is-invalid" th:field="*{deadline}">
-                    <div th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}" class="text-danger"></div>
+                    <div class="text-danger" th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}"></div>
                 </div>
                 <div class="form-group mb-3" th:if="*{id > 0}">
                     <label>状態</label>
@@ -42,11 +42,11 @@
                         <option value="2" th:selected="*{status == 2}" th:text="#{task.status.2}">working</option>
                         <option value="3" th:selected="*{status == 3}" th:text="#{task.status.3}">finish</option>
                     </select>
-                    <div th:if="${#fields.hasErrors('status')}" th:errors="*{status}" class="text-danger"></div>
+                    <div class="text-danger" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
                 </div>
 
                 <button type="submit" class="btn btn-primary">確認</button>
-                <a th:href="@{/tasks}" class="btn btn-outline-secondary">戻る</a>
+                <a href="index.html" class="btn btn-outline-secondary" th:href="@{/tasks}">戻る</a>
             </form>
         </div>
 
